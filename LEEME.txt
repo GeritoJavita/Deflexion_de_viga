@@ -1,0 +1,51 @@
+DEFLEXIÓN DE VIGAS - Proyecto final de Ecuaciones Diferenciales
+
+REQUISITOS
+  Python 3.8 o superior (con Tkinter, incluido en el instalador de python.org)
+  numpy y matplotlib
+  En Windows, al instalar Python marque "Add Python to PATH".
+
+EJECUTAR
+  Windows:      doble clic en ejecutar_windows.bat
+  Mac / Linux:  python3 -m pip install -r requirements.txt
+                python3 main.py
+  (En Linux, si falta Tkinter: sudo apt install python3-tk)
+
+CREAR EL .EXE (Windows, una sola vez, con internet)
+  Doble clic en crear_ejecutable_windows.bat
+  Resultado: dist\DeflexionVigas.exe (funciona en PCs Windows sin Python)
+
+ARCHIVOS
+  main.py       arranque
+  nucleo.py     ecuación diferencial, métodos numéricos, solución exacta, errores
+  interfaz.py   ventanas, validaciones y gráficas
+  pruebas.py    verificación contra fórmulas clásicas (python pruebas.py)
+  datos_proyecto.py   integrantes, grupo y docente de la portada (EDITAR)
+  recursos\     logo de la universidad
+
+ANTES DE ENTREGAR
+  Escriba los integrantes, grupo y docente en datos_proyecto.py
+  (si va a crear el .exe, hágalo después de editar ese archivo).
+
+LISTA DE CHEQUEO
+  1. Método numérico (30%)  RK4 con disparo lineal (nucleo.py); Euler y Heun para comparar
+  2. Resultados coherentes (20%)  curva, V, M, reacciones, pestaña Procedimiento
+  3. Errores (20%)  pestañas Errores y Convergencia
+  4. Interfaz (15%)  ejemplos, calcular/limpiar las veces que se quiera
+  5. Validaciones (10%)  filtro de teclado, rangos y mensajes de error
+  6. Gráficas (5%)  curva elástica, diagramas y construcción paso a paso
+
+PARA LA SUSTENTACIÓN
+  - Ecuación: E I d4v/dx4 = w(x), lineal de 4to orden no homogénea.
+  - Es un problema de frontera; RK4 necesita valores iniciales, por eso se usa
+    el disparo lineal (superposición de una solución particular y dos homogéneas).
+  - Con cargas uniformes o puntuales el error de RK4 es casi cero porque la
+    solución es un polinomio de grado <= 4. Para mostrar errores visibles use el
+    ejemplo "Carga senoidal" o los métodos de Euler y Heun.
+
+GUÍA DE LECTURA DEL CÓDIGO (en este orden)
+  1. nucleo.py -> _integrar          los métodos Euler, Heun y RK4
+  2. nucleo.py -> resolver_numerico  el disparo lineal
+  3. nucleo.py -> resolver_exacto    la solución analítica
+  4. nucleo.py -> resolver           el cálculo de errores
+  interfaz.py son ventanas y gráficas; no contiene el método numérico.
