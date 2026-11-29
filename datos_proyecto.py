@@ -9,5 +9,5 @@ INTEGRANTES = [       # una línea por persona: "Nombre - código"
     "Esteban Poveda",
     "Johan Sebastian",
     "Geronimo Alarcon",
-    "?",
+    "Sebastian Garcia",
 ]
